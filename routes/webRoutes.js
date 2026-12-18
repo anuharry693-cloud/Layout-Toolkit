@@ -31,7 +31,7 @@ router.get("/marketplace/app", async (req, res) => {
   if (!tenant?.companyId || !tenant?.builderAgencyId) {
     return res.status(401).render("marketplace-app", {
       needsInstall: true,
-      error: "Open Theme Builder from the GHL Marketplace installation flow so we can securely connect your account."
+      error: "Open Theme Beautifire from the GHL Marketplace installation flow so we can securely connect your account."
     });
   }
 
@@ -44,7 +44,7 @@ router.get("/marketplace/app", async (req, res) => {
       req.session.marketplace = null;
       return res.status(401).render("marketplace-app", {
         needsInstall: true,
-        error: "Your GHL installation was not found. Please reinstall Theme Builder from the Marketplace."
+        error: "Your GHL installation was not found. Please reinstall Theme Beautifire from the Marketplace."
       });
     }
 
@@ -67,7 +67,7 @@ router.get("/marketplace/app", async (req, res) => {
     console.error("Marketplace app page failed:", error.message);
     res.status(500).render("marketplace-app", {
       needsInstall: false,
-      error: "We could not load your Theme Builder scripts. Please refresh the page.",
+      error: "We could not load your Theme Beautifire scripts. Please refresh the page.",
       companyName: "",
       customJs: "",
       customCss: "",

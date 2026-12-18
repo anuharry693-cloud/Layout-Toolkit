@@ -1,5 +1,5 @@
 
-// ThemeBuilder - safer, namespaced, production-ready
+// ThemeBeautifire - safer, namespaced, production-ready
 (function () {
   const NS = "themebuilder"; // namespace prefix for storage & IDs
   const STORAGE = {
@@ -12,7 +12,7 @@
   try { localStorage.setItem(STORAGE.agn, agn); } catch (e) { /* ignore storage failures */ }
 
   // ---- Utilities ----
-  function log(...args) { /*toggle console debug here*/ console.debug("[ThemeBuilder]", ...args); }
+  function log(...args) { /*toggle console debug here*/ console.debug("[ThemeBeautifire]", ...args); }
   function safeJsonParse(s) { try { return JSON.parse(s); } catch (e) { return null; } }
   function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
   // ---- Fetch/apply remote CSS JSON ----
@@ -27,7 +27,7 @@
     try { decodedUrl = decodeBase64Utf8(remoteEncoded); } catch (_) { decodedUrl = null; }
     const finalUrl = decodedUrl || (function () { try { return atob(remoteEncoded); } catch (e) { return null; } })();
     if (!finalUrl) {
-      console.error("[ThemeBuilder] invalid remote URL");
+      console.error("[ThemeBeautifire] invalid remote URL");
       return;
     }
 
@@ -67,7 +67,7 @@
       applyHiddenMenus();
       log("Theme applied from remote");
     } catch (err) {
-      console.error("[ThemeBuilder] Failed to fetch theme:", err);
+      console.error("[ThemeBeautifire] Failed to fetch theme:", err);
     }
   }
 /**
@@ -111,9 +111,9 @@ function applySidebarLogoFromTheme() {
         if (w) img.style.width = w;
         if (h) img.style.height = h;
 
-        console.debug("[ThemeBuilder] Sidebar logo updated →", url);
+        console.debug("[ThemeBeautifire] Sidebar logo updated →", url);
     } catch (e) {
-        console.error("[ThemeBuilder] Failed applying sidebar logo", e);
+        console.error("[ThemeBeautifire] Failed applying sidebar logo", e);
     }
 }
 
@@ -124,7 +124,7 @@ function applySidebarLogoFromTheme() {
       const decoder = new TextDecoder("utf-8");
       return decoder.decode(bytes);
     } catch (e) {
-      console.warn("[ThemeBuilder] decodeBase64Utf8 failed:", e);
+      console.warn("[ThemeBeautifire] decodeBase64Utf8 failed:", e);
       return "";
     }
   }
@@ -249,7 +249,7 @@ function getCurrentLocationId() {
     // Location-specific mode - use --hiddenMenus
     if (!saved.themeData["--hiddenMenus"]) return;
     let hiddenMenus;
-    try { hiddenMenus = JSON.parse(saved.themeData["--hiddenMenus"]); } catch (e) { console.warn("[ThemeBuilder] invalid --hiddenMenus"); return; }
+    try { hiddenMenus = JSON.parse(saved.themeData["--hiddenMenus"]); } catch (e) { console.warn("[ThemeBeautifire] invalid --hiddenMenus"); return; }
     if (!hiddenMenus || typeof hiddenMenus !== "object" || !hiddenMenus[locationId]) return;
     
     Object.keys(hiddenMenus[locationId]).forEach(menuId => {
@@ -267,7 +267,7 @@ function getCurrentLocationId() {
     // Global mode - use --agencyLockedHideMenus
     if (!saved.themeData["--agencyLockedHideMenus"]) return;
     let agencyData;
-    try { agencyData = JSON.parse(saved.themeData["--agencyLockedHideMenus"]); } catch (e) { console.warn("[ThemeBuilder] invalid --agencyLockedHideMenus"); return; }
+    try { agencyData = JSON.parse(saved.themeData["--agencyLockedHideMenus"]); } catch (e) { console.warn("[ThemeBeautifire] invalid --agencyLockedHideMenus"); return; }
     if (!agencyData || typeof agencyData !== "object") return;
     
     let globalHidden = agencyData.hidden || {};
@@ -361,7 +361,7 @@ function applyLockedMenus() {
     // Location-specific mode - use --lockedMenus
     if (!saved.themeData["--lockedMenus"]) return;
     let lockedMenus;
-    try { lockedMenus = JSON.parse(saved.themeData["--lockedMenus"]); } catch (e) { console.warn("[ThemeBuilder] invalid --lockedMenus"); return; }
+    try { lockedMenus = JSON.parse(saved.themeData["--lockedMenus"]); } catch (e) { console.warn("[ThemeBeautifire] invalid --lockedMenus"); return; }
     if (!lockedMenus || typeof lockedMenus !== "object" || !lockedMenus[locationId]) return;
     
     // Select all sidebar menus
@@ -418,7 +418,7 @@ function applyLockedMenus() {
     // Global mode - use --agencyLockedHideMenus
     if (!saved.themeData["--agencyLockedHideMenus"]) return;
     let agencyData;
-    try { agencyData = JSON.parse(saved.themeData["--agencyLockedHideMenus"]); } catch (e) { console.warn("[ThemeBuilder] invalid --agencyLockedHideMenus"); return; }
+    try { agencyData = JSON.parse(saved.themeData["--agencyLockedHideMenus"]); } catch (e) { console.warn("[ThemeBeautifire] invalid --agencyLockedHideMenus"); return; }
     if (!agencyData || typeof agencyData !== "object") return;
     
     let globalLocked = agencyData.locked || {};
@@ -590,7 +590,7 @@ function applyStoredSidebarTitles() {
     const observer = new MutationObserver(() => {
       clearTimeout(timer);
       timer = setTimeout(() => {
-        ThemeBuilder._doReapplyTheme();
+        ThemeBeautifire._doReapplyTheme();
       }, 500);
     });
     observer.observe(sidebar, { childList: true, subtree: true });
@@ -604,13 +604,13 @@ function applyStoredSidebarTitles() {
       const sidebar = document.querySelector(".hl_nav-header nav");
       const menuItems = sidebar?.querySelectorAll("li, a, div[id^='sb_']") || [];
       if (sidebar && menuItems.length > 5) {
-        ThemeBuilder._doReapplyTheme();
+        ThemeBeautifire._doReapplyTheme();
         observeSidebarMutations(sidebar);
         return true;
       }
       await sleep(300);
     }
-    console.warn("[ThemeBuilder] Sidebar not found within retry window");
+    console.warn("[ThemeBeautifire] Sidebar not found within retry window");
     return false;
   }
   function reorderMenu(order, containerSelector) {
@@ -662,7 +662,7 @@ function applyStoredSidebarTitles() {
         // const agencyOrder = safeJsonParse(saved.themeData["--agencyMenuOrder"]) || [];
         // reorderAgencyFromOrder(agencyOrder.filter(m => m && m.trim() !== "sb_agency-accounts"));
       }
-    } catch (e) { console.error("[ThemeBuilder] reorder agency menus failed", e); }
+    } catch (e) { console.error("[ThemeBeautifire] reorder agency menus failed", e); }
   }
 async function waitForStableSidebar(selector = '#sidebar-v2 nav.flex-1.w-full', timeout = 5000) {
   const start = Date.now();
@@ -681,7 +681,7 @@ async function waitForStableSidebar(selector = '#sidebar-v2 nav.flex-1.w-full', 
     lastHTML = currentHTML;
     await new Promise(r => setTimeout(r, 300));
   }
-  console.warn('[ThemeBuilder] Sidebar did not stabilize within timeout.');
+  console.warn('[ThemeBeautifire] Sidebar did not stabilize within timeout.');
   return false;
 }
 
@@ -695,17 +695,17 @@ async function waitForStableSidebar(selector = '#sidebar-v2 nav.flex-1.w-full', 
   })();
 
   // ---- exposed API and internal flags ----
-  const ThemeBuilder = {
+  const ThemeBeautifire = {
     _doReapplyTheme,
     applyCSSFile,
     applyAgencyLogo,
     reapply: () => {
-      if (ThemeBuilder._reapplyLock) return;
-      ThemeBuilder._reapplyLock = true;
+      if (ThemeBeautifire._reapplyLock) return;
+      ThemeBeautifire._reapplyLock = true;
         (async () => {
         await waitForStableSidebar();
         await waitForSidebarAndReapply();
-        setTimeout(() => { ThemeBuilder._reapplyLock = false; }, 800);
+        setTimeout(() => { ThemeBeautifire._reapplyLock = false; }, 800);
       })();
     },
     _reapplyLock: false
@@ -746,8 +746,8 @@ if (sidebar) {
 }
   // ---- Listen to SPA location changes ----
   window.addEventListener("locationchange", () => {
-    ThemeBuilder.reapply();
-    ThemeBuilder.applyAgencyLogo();
+    ThemeBeautifire.reapply();
+    ThemeBeautifire.applyAgencyLogo();
     setTimeout(() => {
       applyStoredSidebarTitles();
     }, 1200);
@@ -755,19 +755,20 @@ if (sidebar) {
 
   // ---- Initial bootstrap ----
   // Run applyCSSFile (fetch + inject)
-  try { ThemeBuilder.applyCSSFile(); } catch (e) { console.error("[ThemeBuilder] initial apply failed", e); }
+  try { ThemeBeautifire.applyCSSFile(); } catch (e) { console.error("[ThemeBeautifire] initial apply failed", e); }
   // Apply locked menus a bit later (gives DOM a chance)
   setTimeout(() => { try { applyLockedMenus(); } catch (e) {} }, 3000);
-  setTimeout(() => { ThemeBuilder.reapply(); }, 400);
-  ThemeBuilder.applyAgencyLogo();
+  setTimeout(() => { ThemeBeautifire.reapply(); }, 400);
+  ThemeBeautifire.applyAgencyLogo();
 
     // ✅ Run once on initial load
   setTimeout(() => {
     applyStoredSidebarTitles();
   }, 1500);
   // Expose to global for manual debugging
-  window.ThemeBuilder = ThemeBuilder;
-  log("ThemeBuilder initialized");
+  window.ThemeBeautifire = ThemeBeautifire;
+  window.ThemeBuilder = ThemeBeautifire; // Backward compatibility for existing integrations.
+  log("ThemeBeautifire initialized");
 })();
 
 window.addEventListener("load", () => {

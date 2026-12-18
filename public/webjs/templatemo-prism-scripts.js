@@ -56,8 +56,8 @@ https://templatemo.com/tm-600-prism-flux
             },
             {
                 id: 7,
-                title: 'Theme Builder',
-                description: 'Customize The GHL Websites Using GlitchGone ThemeBuilder.',
+                title: 'Theme Beautifire',
+                description: 'Customize The GHL Websites Using GlitchGone ThemeBeautifire.',
                 image: 'images/themebuilder1.png',
                 tech: ['Connect', 'Smart', 'Innovative']
             }

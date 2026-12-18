@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Admin Dashboard</title>
-  <link rel="icon" type="image/x-icon" href="https://themebuilder-two.vercel.app/images/brand-logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e66a3c">
+  <title>Theme Beautifire | Admin Dashboard</title>
+  <link rel="icon" type="image/png" href="/images/logo.png">
   <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 
@@ -11,20 +14,26 @@
 <div class="layout">
 
   <!-- SIDEBAR -->
-  <div class="sidebar">
-    <h2>Admin Panel</h2>
+  <aside class="sidebar">
+    <a class="dashboard-brand" href="/dashboard">
+      <span class="dashboard-logo"><img src="/images/logo.png" alt=""></span>
+      <span><strong>Theme Beautifire</strong><small>ADMIN CONSOLE</small></span>
+    </a>
+    <div class="sidebar-label">WORKSPACE</div>
     <a href="/dashboard" class="active">Dashboard</a>
     <a href="/onboard">Onboard user</a>
-  </div>
+    <div class="sidebar-bottom">Theme management made simple</div>
+  </aside>
 
   <!-- MAIN CONTENT -->
   <div class="main">
 
     <div class="topbar">
-      <h1>Agencies</h1>
+      <div><span class="page-kicker">OVERVIEW</span><h1>Agencies</h1><p>Manage agency accounts, access, and theme scripts.</p></div>
       <a href="/logout" class="logout-btn">Logout</a>
     </div>
 
+    <div class="table-scroll">
     <table class="agency-table">
       <thead>
         <tr>
@@ -122,6 +131,7 @@
         <% }) %>
       </tbody>
     </table>
+    </div>
 
   </div>
 </div>
