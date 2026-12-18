@@ -52,7 +52,10 @@ app.use(session({
   }
 }));
 // ✅ Connect DB
-connectDB();
+connectDB().catch((err) => {
+  // Keep the process alive so a later request can retry after transient DB/network issues.
+  console.error("MongoDB startup connection unavailable; requests will retry:", err.message);
+});
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 // ✅ API Routes FIRST (keep these before static middleware)

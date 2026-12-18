@@ -109,12 +109,22 @@ async function marketplaceCallback(req, res, credentialSuffix = "_v2") {
     });
     const tokenResponse = await fetch("https://services.leadconnectorhq.com/oauth/token", {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Accept: "application/json",
+        Version: "v3"
+      },
+      // The current Get Access Token endpoint requires the v3 API version header.
+      // (https://marketplace.gohighlevel.com/docs/ghl/oauth/get-access-token)
       body: params.toString()
     });
     const tokenData = await tokenResponse.json();
     if (!tokenResponse.ok || !tokenData.access_token) {
-      console.error("GHL OAuth exchange failed:", tokenData.error || tokenResponse.status);
+      const oauthError = [tokenData.error, tokenData.error_description]
+        .filter(Boolean)
+        .join(": ")
+        .slice(0, 300);
+      console.error("GHL OAuth exchange failed:", tokenResponse.status, oauthError || "No access token returned");
       return res.status(502).send("Could not complete the GHL installation. Please try installing again.");
     }
 
