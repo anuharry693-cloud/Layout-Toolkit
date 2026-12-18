@@ -6,6 +6,7 @@ exports.getLogin = (req, res) => {
   res.render("login", { error: null });
 };
 
+
 exports.postLogin = async (req, res) => {
   try {
     const { email, password } = req.body;
