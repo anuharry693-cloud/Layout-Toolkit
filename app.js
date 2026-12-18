@@ -57,6 +57,8 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 // ✅ API Routes FIRST (keep these before static middleware)
 app.use("/api/theme", themeRoutes);
+// OAuth provider redirects to the root callback URL configured in the Marketplace app.
+app.use("/", routeauth);
 app.use("/api/auth", routeauth);
 app.use("/admin", adminRoutes);
 app.use("/", webRoutes);
