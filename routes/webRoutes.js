@@ -8,7 +8,15 @@ const MarketplaceInstallation = require("../models/MarketplaceInstallation");
 const UserScript = require("../models/userScript");
 
 router.get("/", (req, res) => {
+  res.render("home");
+});
+
+router.get("/support", (req, res) => {
   res.render("support-home");
+});
+
+router.get("/index-for-glitchgone.html", (req, res) => {
+  res.redirect("/");
 });
 
 router.get("/documentation", (req, res) => {
@@ -31,7 +39,7 @@ router.get("/marketplace/app", async (req, res) => {
   if (!tenant?.companyId || !tenant?.builderAgencyId) {
     return res.status(401).render("marketplace-app", {
       needsInstall: true,
-      error: "Open Theme Beautifire from the GHL Marketplace installation flow so we can securely connect your account."
+      error: "Open Layout ToolKit from the GHL Marketplace installation flow so we can securely connect your account."
     });
   }
 
@@ -44,7 +52,7 @@ router.get("/marketplace/app", async (req, res) => {
       req.session.marketplace = null;
       return res.status(401).render("marketplace-app", {
         needsInstall: true,
-        error: "Your GHL installation was not found. Please reinstall Theme Beautifire from the Marketplace."
+        error: "Your GHL installation was not found. Please reinstall Layout ToolKit from the Marketplace."
       });
     }
 
@@ -67,7 +75,7 @@ router.get("/marketplace/app", async (req, res) => {
     console.error("Marketplace app page failed:", error.message);
     res.status(500).render("marketplace-app", {
       needsInstall: false,
-      error: "We could not load your Theme Beautifire scripts. Please refresh the page.",
+      error: "We could not load your Layout ToolKit scripts. Please refresh the page.",
       companyName: "",
       customJs: "",
       customCss: "",

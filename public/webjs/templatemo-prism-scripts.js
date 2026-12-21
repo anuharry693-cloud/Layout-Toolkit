@@ -42,7 +42,7 @@ https://templatemo.com/tm-600-prism-flux
             },
             {
                 id: 5,
-                title: 'GlitchGone Theme',
+                title: 'Layout ToolKit',
                 description: 'A dynamic data-driven design built for analytics dashboards and futuristic data visualization.',
                 image: 'images/glitchgone.png',
                 tech: ['Quantum', 'Stream', 'Pulse']
@@ -56,8 +56,8 @@ https://templatemo.com/tm-600-prism-flux
             },
             {
                 id: 7,
-                title: 'Theme Beautifire',
-                description: 'Customize The GHL Websites Using GlitchGone ThemeBeautifire.',
+                title: 'Layout ToolKit',
+                description: 'Personalize your GoHighLevel workspace with Layout ToolKit.',
                 image: 'images/themebuilder1.png',
                 tech: ['Connect', 'Smart', 'Innovative']
             }

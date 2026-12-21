@@ -159,7 +159,7 @@
             applyMenuCustomizations();
         });
     });
-    // ✅ Create Loader Inside Theme Beautifire Drawer Only
+    // ✅ Create Loader Inside Layout ToolKit Drawer Only
     function createTBLoader() {
         if (document.getElementById("tb-loader-overlay")) return;
 
@@ -288,7 +288,7 @@
             </div>
         `;
 
-            // Append modal inside Theme Beautifire Drawer
+            // Append modal inside Layout ToolKit Drawer
             const drawer = document.getElementById("themeBuilderDrawer") || document.body;
             drawer.appendChild(modal);
         }
@@ -329,7 +329,7 @@
     }
 
 
-    // Load CSS for Theme Beautifire
+    // Load CSS for Layout ToolKit
     function loadThemeBuilderCSS() {
     // ✅ Inject critical positioning CSS inline — never rely on external file for this
     if (!document.getElementById('tb-critical-css')) {
@@ -6533,7 +6533,7 @@ html, body {
         // ✅ Add description paragraph below title
         const infoPara = document.createElement("p");
         infoPara.className = "tb-instruction-text";
-        infoPara.textContent = "If you have any suggestions for Theme Beautifire that need to be updated or changed, please send us your feedback using this form below.";
+        infoPara.textContent = "If you have any suggestions for Layout ToolKit that need to be updated or changed, please send us your feedback using this form below.";
         wrapper.appendChild(infoPara);
 
         // ✅ Embed iframe instead of custom form
@@ -6553,11 +6553,11 @@ html, body {
         iframe.setAttribute("data-activation-value", "");
         iframe.setAttribute("data-deactivation-type", "neverDeactivate");
         iframe.setAttribute("data-deactivation-value", "");
-        iframe.setAttribute("data-form-name", "Theme Beautifire Feedback Form");
+        iframe.setAttribute("data-form-name", "Layout ToolKit Feedback Form");
         iframe.setAttribute("data-height", "534");
         iframe.setAttribute("data-layout-iframe-id", "inline-lv8RbD6M9IzPnummFGHC");
         iframe.setAttribute("data-form-id", "lv8RbD6M9IzPnummFGHC");
-        iframe.title = "Theme Beautifire Feedback Form";
+        iframe.title = "Layout ToolKit Feedback Form";
 
         wrapper.appendChild(iframe);
 
@@ -6651,13 +6651,13 @@ html, body {
 
         if (!controlsContainer) return;
 
-        // Theme Beautifire Icon Button
+        // Layout ToolKit Icon Button
         const btn = document.createElement("a");
         btn.href = "javascript:void(0);";
         btn.id = "hl_header--themebuilder-icon";
         btn.className = "tb-btn-icon";
         btn.innerHTML = '<span style="font-size:18px; display:none">🖌️</span>';
-        initTooltip(btn, "Theme Beautifire");
+        initTooltip(btn, "Layout ToolKit");
         controlsContainer.appendChild(btn);
 
         // 🔹 Load theme (prefer rlno, fallback to email)
@@ -6681,7 +6681,7 @@ html, body {
 
             // Left: Title
             const title = document.createElement('div');
-            title.innerHTML = "Theme Beautifire";
+            title.innerHTML = "Layout ToolKit";
             title.className = "tb-title";
             
             // Right: Logo + Close Button wrapper
@@ -6980,7 +6980,7 @@ html, body {
             applyBtn.addEventListener("click", () => {
                 const loaderOverlay = document.getElementById("tb-loader-overlay");
 
-                // ✅ Show loader inside Theme Beautifire before popup
+                // ✅ Show loader inside Layout ToolKit before popup
                 loaderOverlay.style.display = "flex";
 
                 setTimeout(() => {
@@ -7127,7 +7127,7 @@ html, body {
             buttonsWrapper.appendChild(brandingWrapper);
             drawer.appendChild(buttonsWrapper); // Outside card
             document.body.appendChild(drawer);
-            // ✅ Create loader overlay inside Theme Beautifire drawer
+            // ✅ Create loader overlay inside Layout ToolKit drawer
             createTBLoader();
             createSuccessGIF();  
             // ===== Make Draggable =====
@@ -7232,16 +7232,16 @@ html, body {
             return;
         }
 
-        // Create new Theme Beautifire item
+        // Create new Layout ToolKit item
         const themeBuilderItem = document.createElement("div");
         themeBuilderItem.className = "py-2 dropdown-item theme-builder-highlight";
         themeBuilderItem.style.cursor = "var(--custom-pointer)";
         themeBuilderItem.innerHTML = `
-        <span class="rainbow-text"> Theme Beautifire</span>
+        <span class="rainbow-text"> Layout ToolKit</span>
         <span class="new-badge">NEW</span>
     `;
 
-        // ✅ Add click: Open Theme Beautifire drawer
+        // ✅ Add click: Open Layout ToolKit drawer
         themeBuilderItem.addEventListener("click", function () {
             let controlsContainer = document.querySelector(".hl_header--controls") || document.body;
             createBuilderUI(controlsContainer);

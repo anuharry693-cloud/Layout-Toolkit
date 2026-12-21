@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personalize your GoHighLevel workspace with Layout ToolKit themes, login styling, menus, and branded loading screens.">
+  <meta name="theme-color" content="#fffdfa">
+  <title>Layout ToolKit | Make your workspace yours</title>
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <link rel="stylesheet" href="/css/support-site.css">
+</head>
+<body>
+  <%- include("partials/site-header", { activePage: "home" }) %>
+
+  <main>
+    <section class="landing-hero">
+      <div class="landing-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> A MORE PERSONAL WORKSPACE</span>
+        <h1>Make your GoHighLevel workspace feel like <span>your brand.</span></h1>
+        <p>Layout ToolKit brings theme styling, workspace controls, and branded details together so your team can shape a consistent experience.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#features">Explore features <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="/documentation">Read the guides</a>
+        </div>
+        <p class="landing-note">Built for GoHighLevel agency workspaces.</p>
+      </div>
+      <div class="landing-preview">
+        <div class="preview-label"><span class="preview-dot"></span> YOUR WORKSPACE, YOUR STYLE</div>
+        <img src="/images/ThemeBuilder2.png" alt="Layout ToolKit theme editor with color, login page, and menu customization controls">
+        <div class="preview-caption"><span>Theme controls</span><span>Made for your brand</span></div>
+      </div>
+    </section>
+
+    <section class="section landing-features" id="features">
+      <div class="section-heading">
+        <span class="eyebrow">ONE TOOLKIT, MORE CONTROL</span>
+        <h2>Bring your workspace together</h2>
+        <p>Shape the parts your team sees every day, from the overall theme to the small branded details.</p>
+      </div>
+      <div class="resource-grid">
+        <article class="resource-card">
+          <span class="card-icon icon-violet" aria-hidden="true">✦</span>
+          <span class="card-kicker">VISUAL STYLE</span>
+          <h3>Theme customization</h3>
+          <p>Adjust workspace colors, choose a theme, and fine-tune the look to fit your agency.</p>
+        </article>
+        <article class="resource-card">
+          <span class="card-icon icon-mint" aria-hidden="true">▤</span>
+          <span class="card-kicker">WORKSPACE CONTROLS</span>
+          <h3>Menus and features</h3>
+          <p>Organize menu items and manage which interface features are visible in your workspace.</p>
+        </article>
+        <article class="resource-card">
+          <span class="card-icon icon-amber" aria-hidden="true">◎</span>
+          <span class="card-kicker">BRANDED DETAILS</span>
+          <h3>Login and loading screens</h3>
+          <p>Carry your visual identity into login pages, logos, and loading experiences.</p>
+        </article>
+        <article class="resource-card">
+          <span class="card-icon icon-violet" aria-hidden="true">↗</span>
+          <span class="card-kicker">PERSONAL TOUCHES</span>
+          <h3>Cursors and logos</h3>
+          <p>Choose cursor styles and update brand imagery to make the workspace feel familiar.</p>
+        </article>
+        <article class="resource-card">
+          <span class="card-icon icon-mint" aria-hidden="true">⌘</span>
+          <span class="card-kicker">AGENCY WORKSPACES</span>
+          <h3>Agency and subaccount themes</h3>
+          <p>Apply a consistent agency look while supporting theme settings for individual subaccounts.</p>
+        </article>
+        <article class="resource-card">
+          <span class="card-icon icon-amber" aria-hidden="true">⚙</span>
+          <span class="card-kicker">ADMIN TOOLS</span>
+          <h3>Workspace management</h3>
+          <p>Use the admin dashboard to manage agency access and related theme scripts.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-workflow">
+      <div class="section-heading">
+        <span class="eyebrow">GET STARTED</span>
+        <h2>From setup to a consistent look</h2>
+        <p>Connect Layout ToolKit to your GoHighLevel workspace, then make it your own.</p>
+      </div>
+      <ol class="workflow-steps">
+        <li><span>01</span><div><h3>Connect your workspace</h3><p>Install Layout ToolKit through your GoHighLevel Marketplace flow.</p></div></li>
+        <li><span>02</span><div><h3>Choose your style</h3><p>Open the theme controls and adjust the parts of the interface you want to personalize.</p></div></li>
+        <li><span>03</span><div><h3>Apply and refine</h3><p>Save your changes, preview the result in your workspace, and keep tuning as your brand evolves.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="landing-links">
+      <div>
+        <span class="eyebrow">NEED A HAND?</span>
+        <h2>We’re here to help you get set up.</h2>
+        <p>Browse practical setup guidance or contact support if you run into a problem.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/documentation">Visit documentation <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary" href="/support">Contact support</a>
+      </div>
+    </section>
+  </main>
+
+  <%- include("partials/site-footer") %>
+</body>
+</html>

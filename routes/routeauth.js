@@ -159,7 +159,7 @@ async function marketplaceCallback(req, res, credentialSuffix = "_v2") {
     });
   } catch (error) {
     console.error("Marketplace OAuth callback failed:", error.message);
-    res.status(500).send("Could not finish setting up your Theme Beautifire account.");
+    res.status(500).send("Could not finish setting up your Layout ToolKit account.");
   }
 }
 

@@ -387,6 +387,183 @@ a {
   background: white;
 }
 
+.landing-hero {
+  display: grid;
+  min-height: 570px;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr);
+  align-items: center;
+  gap: 48px;
+  padding: 72px max(8vw, calc((100vw - 1200px) / 2));
+  background:
+    radial-gradient(ellipse at 82% 45%, #ffe1ca 0, #fff2e8 28%, transparent 58%),
+    linear-gradient(115deg, #fffaf5, #fff5ec);
+}
+
+.landing-copy {
+  max-width: 610px;
+}
+
+.landing-copy h1 {
+  margin: 20px 0 15px;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(42px, 5vw, 61px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 1.08;
+}
+
+.landing-copy h1 span {
+  color: var(--brand-dark);
+}
+
+.landing-copy > p:not(.landing-note) {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.landing-note {
+  margin: 20px 0 0;
+  color: #858b96;
+  font-size: 11px;
+}
+
+.landing-preview {
+  position: relative;
+  padding: 36px 22px 18px;
+  border: 1px solid #fff;
+  border-radius: 20px;
+  background: #ffffffd9;
+  box-shadow: 0 24px 70px #754b2d1f, 0 4px 14px #754b2d12;
+  transform: rotate(2deg);
+}
+
+.landing-preview img {
+  display: block;
+  width: min(100%, 340px);
+  max-height: 430px;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: center top;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px #22222218;
+}
+
+.preview-label {
+  position: absolute;
+  top: 13px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #737780;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.preview-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #50b27c;
+}
+
+.preview-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  color: #777e8a;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.landing-features {
+  padding-top: 84px;
+  padding-bottom: 82px;
+}
+
+.landing-features .resource-card {
+  min-height: 245px;
+}
+
+.landing-workflow {
+  padding: 76px 24px 82px;
+  background: #fff7f1;
+}
+
+.landing-workflow .section-heading {
+  max-width: 650px;
+  margin: 0 auto 34px;
+}
+
+.workflow-steps {
+  display: grid;
+  max-width: 1000px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 0;
+  margin: 0 auto;
+  list-style: none;
+}
+
+.workflow-steps li {
+  display: flex;
+  gap: 15px;
+  padding: 23px 20px;
+  border: 1px solid #f1e2d5;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.workflow-steps li > span {
+  color: var(--brand-dark);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.workflow-steps h3 {
+  margin: 0 0 7px;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 14px;
+}
+
+.workflow-steps p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.landing-links {
+  display: flex;
+  max-width: 1120px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+
+.landing-links h2 {
+  margin: 10px 0 8px;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -1px;
+}
+
+.landing-links p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
 .site-footer {
   display: flex;
   min-height: 94px;
@@ -654,8 +831,28 @@ a {
     opacity: .45;
   }
 
+  .landing-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, .82fr);
+    gap: 24px;
+    padding: 58px 7vw;
+  }
+
+  .landing-preview {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
   .resource-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .workflow-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-links {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .contact-banner {
@@ -718,6 +915,22 @@ a {
     bottom: -150px;
     opacity: .22;
     transform: scale(.8);
+  }
+
+  .landing-hero {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 48px 24px 55px;
+  }
+
+  .landing-copy h1 {
+    font-size: 43px;
+  }
+
+  .landing-preview {
+    width: min(100%, 390px);
+    margin: 0 auto;
+    transform: none;
   }
 
   .section {

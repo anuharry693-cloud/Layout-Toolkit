@@ -1,6 +1,6 @@
 # GHL Marketplace setup
 
-The Marketplace install callback provisions a Theme Beautifire tenant from the GHL company/location identity. The sidebar page at `/marketplace/app` uses the OAuth-created session to load only that tenant's saved snippets.
+The Marketplace install callback provisions a Layout ToolKit tenant from the GHL company/location identity. The sidebar page at `/marketplace/app` uses the OAuth-created session to load only that tenant's saved snippets.
 
 ## Server environment
 
@@ -27,6 +27,6 @@ Use HTTPS in production. The app session cookie is `HttpOnly`, `Secure`, and `Sa
 
 ## Customer instructions shown in the app
 
-After installation, the sidebar page displays the account's Custom CSS and Custom JavaScript snippets with copy buttons and instructions for adding each to the GHL Whitelabel settings. The snippets point to the existing Theme Beautifire CSS/JS delivery endpoints and use the internal tenant identifier provisioned for that GHL company.
+After installation, the sidebar page displays the account's Custom CSS and Custom JavaScript snippets with copy buttons and instructions for adding each to the GHL Whitelabel settings. The snippets point to the existing Layout ToolKit CSS/JS delivery endpoints and use the internal tenant identifier provisioned for that GHL company.
 
 Before public release, confirm in a GHL Marketplace test app that OAuth returns the expected `companyId` (or `locationId` for a location install), the callback matches the portal configuration, and the sidebar module opens `/marketplace/app` with cookies enabled.

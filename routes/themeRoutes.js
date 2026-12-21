@@ -1032,7 +1032,7 @@ async function sendThemeEmail(to, data) {
   const mailOptions = {
     from: process.env.EMAIL_USER,
     to: to,
-    subject: "Your Theme Beautifire Script",
+    subject: "Your Layout ToolKit Script",
    html: `
   <div style="font-family: Arial, sans-serif; background-color: #f4f6f8; padding: 30px;">
 
@@ -1077,7 +1077,7 @@ async function sendThemeEmail(to, data) {
         <div style="margin-top: 20px; padding: 12px; background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 6px;">
           <strong style="color: #856404;">⚠️ Important Note:</strong>
           <p style="margin: 5px 0; font-size: 13px; color: #856404;">
-            Please do not share this code with anyone. Unauthorized sharing may result in your Theme Beautifire being blocked for security reasons.
+            Please do not share this code with anyone. Unauthorized sharing may result in your Layout ToolKit access being blocked for security reasons.
           </p>
         </div>
 
