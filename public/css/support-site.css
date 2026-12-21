@@ -2,13 +2,14 @@
 
 :root {
   color-scheme: light;
-  --ink: #262a32;
+  --ink: #10182b;
   --muted: #737780;
-  --line: #eee4dc;
-  --brand: #e66a3c;
-  --brand-dark: #c84d4d;
+  --line: #e4e6f3;
+  --brand: #625feb;
+  --brand-dark: #4b46d5;
+  --brand-teal: #10b6a6;
   --paper: #fff;
-  --soft: #fff7f1;
+  --soft: #f1f1ff;
 }
 
 * {
@@ -22,7 +23,7 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: #fffdfa;
+  background: #fcfcff;
   font-family: "DM Sans", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -38,9 +39,9 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 28px;
-  border-bottom: 1px solid #f0e7df;
-  background: rgba(255, 253, 250, .96);
-  box-shadow: 0 4px 20px #713f2010;
+  border-bottom: 1px solid #e8e9f5;
+  background: rgba(252, 252, 255, .96);
+  box-shadow: 0 4px 20px #25235b0d;
 }
 
 .brand,
@@ -69,6 +70,9 @@ a {
 }
 
 .brand-logo img, .footer-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.35); }
+
+.brand-wordmark { display: block; width: 196px; height: 42px; object-fit: contain; }
+.footer-wordmark { display: block; width: 170px; height: 38px; object-fit: contain; }
 
 .brand-muted {
   color: #9299a9;
@@ -111,8 +115,8 @@ a {
   overflow: hidden;
   padding: 64px max(10vw, calc((100vw - 1120px) / 2));
   background:
-    radial-gradient(ellipse at 78% 50%, #ffe0c5 0, #fff0e4 27%, transparent 54%),
-    linear-gradient(115deg, #fffaf5, #fff5ec);
+    radial-gradient(ellipse at 78% 50%, #dff9f5 0, #eeeeff 30%, transparent 56%),
+    linear-gradient(115deg, #fafaff, #f1f1ff);
 }
 
 .hero-content {
@@ -134,8 +138,8 @@ a {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #ee7941;
-  box-shadow: 0 0 0 4px #ee794124;
+  background: var(--brand-teal);
+  box-shadow: 0 0 0 4px #10b6a624;
 }
 
 .hero h1,
@@ -188,8 +192,8 @@ a {
 
 .button-primary {
   color: #fff;
-  background: linear-gradient(105deg, #e66a3c, #d84f50);
-  box-shadow: 0 8px 18px #dc684035;
+  background: linear-gradient(105deg, #625feb, #10b6a6);
+  box-shadow: 0 8px 18px #625feb35;
 }
 
 .button-primary:hover {
@@ -242,8 +246,8 @@ a {
   border: 1px solid #fff;
   border-radius: 34px;
   color: white;
-  background: linear-gradient(145deg, #f39348, #d84f50);
-  box-shadow: 0 20px 55px #d45f4666, inset 0 1px #ffffff8c;
+  background: linear-gradient(145deg, #625feb, #10b6a6);
+  box-shadow: 0 20px 55px #625feb55, inset 0 1px #ffffff8c;
   font-family: "Manrope", Arial, sans-serif;
   font-size: 52px;
   font-weight: 800;
@@ -330,9 +334,9 @@ a {
   font-size: 19px;
 }
 
-.icon-violet { color: #c84d4d; background: #fff0e8; }
-.icon-mint { color: #b45437; background: #fff2e7; }
-.icon-amber { color: #b86c2e; background: #fff3dd; }
+.icon-violet { color: #4b46d5; background: #eeeeff; }
+.icon-mint { color: #078f83; background: #e5faf6; }
+.icon-amber { color: #625feb; background: #f1f1ff; }
 
 .card-kicker {
   color: #939aad;
@@ -372,7 +376,7 @@ a {
   margin: 0 auto 80px;
   padding: 32px 40px;
   border-radius: 16px;
-  background: linear-gradient(110deg, #ffeadb, #fff3e9 66%, #ffe7dd);
+  background: linear-gradient(110deg, #e9e9ff, #effbf9 66%, #e6f8f5);
 }
 
 .contact-banner h2 {
@@ -395,8 +399,8 @@ a {
   gap: 48px;
   padding: 72px max(8vw, calc((100vw - 1200px) / 2));
   background:
-    radial-gradient(ellipse at 82% 45%, #ffe1ca 0, #fff2e8 28%, transparent 58%),
-    linear-gradient(115deg, #fffaf5, #fff5ec);
+    radial-gradient(ellipse at 82% 45%, #ddf8f4 0, #eeeeff 30%, transparent 58%),
+    linear-gradient(115deg, #fafaff, #f1f1ff);
 }
 
 .landing-copy {
@@ -492,7 +496,7 @@ a {
 
 .landing-workflow {
   padding: 76px 24px 82px;
-  background: #fff7f1;
+  background: #f5f5ff;
 }
 
 .landing-workflow .section-heading {
@@ -774,7 +778,7 @@ a {
   padding: 24px clamp(20px, 5vw, 54px) 38px;
   border: 1px solid #f3e5d9;
   border-radius: 20px;
-  background: radial-gradient(circle at 88% 18%, #ffe0c5 0, transparent 30%), linear-gradient(120deg, #fff8f1, #fffdfa 70%);
+  background: radial-gradient(circle at 88% 18%, #dff9f5 0, transparent 30%), linear-gradient(120deg, #f3f3ff, #fcfcff 70%);
   text-align: left;
 }
 
@@ -881,6 +885,9 @@ a {
   .brand {
     font-size: 13px;
   }
+
+  .brand-wordmark { width: 160px; height: 35px; }
+  .footer-wordmark { width: 150px; height: 34px; }
 
   .header-login {
     padding: 8px 10px;
