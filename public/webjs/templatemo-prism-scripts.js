@@ -57,7 +57,7 @@ https://templatemo.com/tm-600-prism-flux
             {
                 id: 7,
                 title: 'Layout ToolKit',
-                description: 'Personalize your GoHighLevel workspace with Layout ToolKit.',
+                description: 'Personalize your workspace with Layout ToolKit.',
                 image: 'images/themebuilder1.png',
                 tech: ['Connect', 'Smart', 'Innovative']
             }
